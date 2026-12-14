@@ -1,6 +1,5 @@
 from typing import Final, Any
 from dotenv import load_dotenv
-from os import getenv
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain.agents import create_agent
 from langgraph.checkpoint.memory import InMemorySaver
@@ -46,7 +45,7 @@ class GeoAgent:
         load_dotenv()
 
         self.llm = ChatGoogleGenerativeAI(
-            model=getenv("GEMINI_MODEL", "gemini-4-hydrogen"),
+            model="gemini-3.5-flash-lite",
             max_retries=3,
         )
 

@@ -4,7 +4,7 @@ from geoagent.api.client import AsyncClient
 from geoagent.api.schemas.eonet import EventQuery, EventCollection
 
 
-async def fetch_events(**kwargs: dict[str, Any]) -> dict[str, Any]:
+async def fetch_events(**kwargs: Any) -> dict[str, Any]:
     query = EventQuery.model_validate(kwargs)
 
     async with AsyncClient() as client:
