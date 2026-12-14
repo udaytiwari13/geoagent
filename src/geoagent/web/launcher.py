@@ -21,7 +21,7 @@ def launch() -> None:
         "--server.port",
         str(PORT),
         "--server.headless",
-        "true"
+        "true",
     ]
 
     try:

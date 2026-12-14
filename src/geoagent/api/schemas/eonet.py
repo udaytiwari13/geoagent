@@ -1,4 +1,4 @@
-from pydantic import BaseModel, HttpUrl, ConfigDict
+from pydantic import BaseModel, HttpUrl, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 from datetime import datetime, date
 from geojson_pydantic import Point, Polygon, LineString, Feature, FeatureCollection
@@ -64,7 +64,14 @@ class EventQuery(BaseModel):
     mag_id: Optional[str] = None
     mag_min: Optional[float] = None
     mag_max: Optional[float] = None
-    bbox: Optional[tuple[float, float, float, float]] = None
+    bbox: Optional[list[float]] = Field(
+        default=None,
+        min_length=4,
+        max_length=4,
+        description="""Bounding box coordinates in EONET order:
+            [min_longitude, max_latitude,
+            max_longitude, min_latitude]""",
+    )
 
     @property
     def params(self) -> dict[str, str]:
